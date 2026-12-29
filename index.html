@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Mom</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAF6F0;
+      color: #2B241E;
+    }
+    .font-serif-display {
+      font-family: 'Playfair Display', serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.45s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-200">
+
+  <!-- SCREEN 1: WELCOME HERO -->
+  <section id="welcome-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FAF6F0] px-6 text-center transition-all duration-700">
+    <p class="text-xs font-medium uppercase tracking-[0.25em] text-[#9A6B4C] mb-4">
+      December 30, 2026
+    </p>
+    <h1 class="font-serif-display text-5xl sm:text-6xl font-semibold text-[#2B241E] leading-tight mb-4">
+      Happy Birthday,<br /><span class="italic text-[#B5654D]">Mom</span>
+    </h1>
+    <p class="text-sm sm:text-base text-[#6E6055] max-w-md mb-10">
+      We made something a little different for you this year.
+    </p>
+    <button
+      onclick="enterSite()"
+      class="group inline-flex items-center gap-2 rounded-full bg-[#2B241E] px-8 py-3.5 text-sm font-medium text-[#FAF6F0] shadow-md transition hover:bg-[#B5654D] active:scale-95"
+    >
+      Open
+      <span class="transition-transform group-hover:translate-x-1">→</span>
+    </button>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="hidden opacity-0 transition-opacity duration-700">
+    
+    <!-- Sticky Header & Tabs -->
+    <header class="sticky top-0 z-30 border-b border-[#E8DFD5] bg-[#FAF6F0]/90 backdrop-blur-md">
+      <div class="mx-auto max-w-2xl px-4 py-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-serif-display text-lg font-semibold text-[#2B241E]">For Mom</h2>
+          <span class="text-xs uppercase tracking-widest text-[#9A6B4C]">Dec 30, 2026</span>
+        </div>
+        <nav class="flex gap-2 overflow-x-auto pb-1 no-scrollbar" id="tab-buttons">
+          <!-- Populated by JS -->
+        </nav>
+      </div>
+    </header>
+
+    <!-- Active Person Section -->
+    <section class="mx-auto max-w-2xl px-5 py-10">
+      <div id="note-container" class="fade-in">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Birthday Vouchers -->
+    <section id="vouchers" class="mx-auto max-w-2xl px-5 py-10 border-t border-[#E8DFD5]">
+      <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#9A6B4C] mb-2">Interactive</p>
+      <h3 class="font-serif-display text-3xl font-semibold text-[#2B241E] mb-2">Birthday Vouchers</h3>
+      <p class="text-sm text-[#6E6055] mb-6">Tap any ticket to claim it. They stay saved on your phone.</p>
+
+      <div id="voucher-list" class="grid gap-4 sm:grid-cols-2">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Closing Footer (Family Photos) -->
+    <footer class="mx-auto max-w-2xl px-5 py-12 text-center border-t border-[#E8DFD5]">
+      <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#9A6B4C] mb-4">All of Us</p>
+      <div class="grid gap-4 sm:grid-cols-2 mb-8">
+        <div class="overflow-hidden rounded-2xl shadow-sm bg-[#EFE7DD]">
+          <img
+            src="images/family 1.jpeg"
+            alt="Family photo 1"
+            class="w-full h-60 sm:h-64 object-cover cursor-pointer transition hover:scale-[1.02]"
+            onclick="openLightbox(this.src, 'All of us together')"
+            onerror="this.src='https://placehold.co/800x500/EFE7DD/6E6055?text=Add+family+1.jpeg'"
+          />
+        </div>
+        <div class="overflow-hidden rounded-2xl shadow-sm bg-[#EFE7DD]">
+          <img
+            src="images/family 2.jpeg"
+            alt="Family photo 2"
+            class="w-full h-60 sm:h-64 object-cover cursor-pointer transition hover:scale-[1.02]"
+            onclick="openLightbox(this.src, 'Family memories')"
+            onerror="this.src='https://placehold.co/800x500/EFE7DD/6E6055?text=Add+family+2.jpeg'"
+          />
+        </div>
+        <div class="overflow-hidden rounded-2xl shadow-sm bg-[#EFE7DD]">
+          <img
+            src="images/family 3.jpeg"
+            alt="Family photo 3"
+            class="w-full h-60 sm:h-64 object-cover cursor-pointer transition hover:scale-[1.02]"
+            onclick="openLightbox(this.src, 'Good times together')"
+            onerror="this.src='https://placehold.co/800x500/EFE7DD/6E6055?text=Add+family+3.jpeg'"
+          />
+        </div>
+        <div class="overflow-hidden rounded-2xl shadow-sm bg-[#EFE7DD]">
+          <img
+            src="images/family 4.jpeg"
+            alt="Family photo 4"
+            class="w-full h-60 sm:h-64 object-cover cursor-pointer transition hover:scale-[1.02]"
+            onclick="openLightbox(this.src, 'Favorite people')"
+            onerror="this.src='https://placehold.co/800x500/EFE7DD/6E6055?text=Add+family+4.jpeg'"
+          />
+        </div>
+      </div>
+      <p class="font-serif-display text-xl text-[#2B241E] mb-6">
+        Love, Hammad, Rida, Tanweer &amp; Fiona.
+      </p>
+      <button
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        class="text-xs uppercase tracking-widest text-[#9A6B4C] hover:text-[#2B241E] transition"
+      >
+        ↑ Back to top
+      </button>
+    </footer>
+  </main>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm" onclick="closeLightbox()">
+    <button class="absolute top-5 right-5 text-white/80 hover:text-white text-3xl leading-none" aria-label="Close">&times;</button>
+    <div class="max-w-3xl w-full text-center" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" class="mx-auto max-h-[80vh] rounded-xl object-contain shadow-2xl" />
+      <p id="lightbox-caption" class="mt-3 text-sm text-white/80"></p>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // EDIT ALL MESSAGES & CAPTIONS HERE
+    // ============================================================
+    const people = [
+      {
+        id: 'mom',
+        name: 'Mom',
+        label: 'The Birthday Star',
+        title: 'Here’s to you today',
+        message: [
+          'A little corner just for you. Thank you for everything you do for all of us—every day, quietly, without ever asking for credit.',
+          'Tap through the tabs above to read notes from Hammad, Rida, Dad, and even Fiona.'
+        ],
+        photos: [
+          { src: 'images/mom solo 1.jpeg', caption: 'Always looking great' },
+          { src: 'images/mom solo 2.jpeg', caption: 'The real MVP of this house' },
+          { src: 'images/mom solo 3.jpeg', caption: 'Happy Birthday, Mom' },
+          { src: 'images/mom solo 4.jpeg', caption: 'Best smile in the house' }
+        ]
+      },
+      {
+        id: 'hammad',
+        name: 'Hammad',
+        label: 'From Hammad',
+        title: 'To the one who keeps everything together',
+        message: [
+          'Happy Birthday, Mom. I know I am not always the most expressive person, and half the year I am away in Patiala, so I wanted to make something you can actually keep instead of a cheesy video edit.',
+          'Thank you for always having my back, calling to check in, and making me whatever I ask for whenever I come home. I always notice you cheering and praying for me before my exams, too. Honestly, what more can one ask for than a loving mom like you? I hope you enjoy your day to the fullest!!'
+        ],
+        photos: [
+          { src: 'images/mom and me 1.jpeg', caption: 'You and me at the bench outside Laal Tibba' },
+          { src: 'images/mom and me 2.jpeg', caption: 'at the riverside on sahastradhara road' },
+          { src: 'images/mom and me 3.jpeg', caption: 'Rida, you and me when rida hardly had teeth' }
+        ]
+      },
+      {
+        id: 'rida',
+        name: 'Rida',
+        label: 'From Rida',
+        title: 'Happy Birthday to the best mom',
+        message: [
+          'Happiest Birthday, Mummy!',
+          'Whether it’s waking up at 4 AM to pack my tiffins and taking me to early morning ground sessions, or driving an hour to drop me at the academy, you’ve always done it without ever complaining. You are always there cheering me on.',
+          'Thank you for working so hard behind the scenes so I can chase my goals. Hope you have the best day ever, Mummy today and every day because you deserve all the happiness in the world.'
+        ],
+        photos: [
+          { src: 'images/mom and rida 1.jpeg', caption: 'You and Rida at the Goa beach' },
+          { src: 'images/mom and rida 2.jpeg', caption: 'You and Rida at some monument' },
+          { src: 'images/mom and rida 3.jpeg', caption: 'when Rida was in Nursery' }
+        ]
+      },
+      {
+        id: 'dad',
+        name: 'Dad',
+        label: 'From Tanweer',
+        title: 'Wishing you the happiest year ahead',
+        message: [
+          'There’s a famous saying: “Behind every successful man, there is a woman.” Many have heard it and read it—but I actually have it.',
+          'Rehana, you truly are the backbone of our home. Your care and love for the entire family can’t be measured. Your contributions aren’t loud, yet they’re felt in everything around us. Whenever I’ve felt dejected, I’ve always found you patiently beside me—giving me the strength to keep going and reignite myself.',
+          'Thank you for everything. Words aren’t enough to express my love and care for you.',
+          'Love you, Motu....'
+        ],
+        photos: [
+          { src: 'images/mom and dad 1.jpeg', caption: 'You and Dad at the Laal Tibba bench' },
+          { src: 'images/mom and dad 2.jpeg', caption: 'A stylish photo at Taj Mahal' },
+          { src: 'images/mom and dad 3.jpeg', caption: 'Titanic pose at Shikhar fall after a trek' },
+          { src: 'images/mom and dad 4.jpeg', caption: 'Napping while watching TV' }
+        ]
+      },
+      {
+        id: 'fiona',
+        name: 'Fiona',
+        label: 'From Fiona 🐾',
+        title: 'Meow. Happy Birthday, I suppose.',
+        message: [
+          'Let’s be clear: I allow you to live in this house, so you should feel honored that I’m acknowledging your birthday.',
+          'I guess I should say thank you for feeding me on time (barely), taking me up to the terrace to survey my kingdom, playing with me when I demand it, and cleaning up the aftermath of my 3 AM zoomie sessions. I’ll even forgive you for driving me to the vet—even though we both know I didn’t deserve that betrayal.',
+          'In return, I ran around the house at full speed in your honor. You’re welcome. Now bring me extra treats and don’t complain when I sit wherever I want.'
+        ],
+        photos: [
+          { src: 'images/mom and fiona 1.jpeg', caption: 'Dining Table discussion' },
+          { src: 'images/mom and fiona 2.jpeg', caption: 'Fam' },
+          { src: 'images/mom and fiona 3.jpeg', caption: 'Driving Time' },
+          { src: 'images/mom and fiona 4.jpeg', caption: 'Best duo' }
+        ]
+      }
+    ];
+
+    const vouchers = [
+      { id: 'v1', title: 'One Evening Off', desc: 'Dinner decided, ordered/made, and cleaned up by us.' },
+      { id: 'v2', title: 'Chai / Coffee Run', desc: 'Made or brought to you on demand, zero questions asked.' },
+      { id: 'v3', title: 'Movie Night Pick', desc: 'You hold the remote tonight. Zero complaints.' },
+      { id: 'v4', title: 'Chore Pass', desc: 'Hand over one task to Hammad or Rida instantly.' }
+    ];
+
+    // ============================================================
+    // APP LOGIC
+    // ============================================================
+    let activeId = people[0].id;
+    const STORAGE_KEY = 'mom_birthday_vouchers_2026';
+
+    function enterSite() {
+      const welcome = document.getElementById('welcome-screen');
+      const main = document.getElementById('main-content');
+      welcome.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
+      main.classList.remove('hidden');
+      setTimeout(() => {
+        main.classList.remove('opacity-0');
+        welcome.classList.add('hidden');
+      }, 400);
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('tab-buttons');
+      container.innerHTML = people.map(p => {
+        const isActive = p.id === activeId;
+        return `
+          <button
+            onclick="selectPerson('${p.id}')"
+            class="whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition ${
+              isActive
+                ? 'bg-[#2B241E] text-[#FAF6F0] shadow-sm'
+                : 'bg-[#EFE7DD] text-[#6E6055] hover:bg-[#E5D9CA]'
+            }"
+          >
+            ${p.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPerson(id) {
+      activeId = id;
+      renderTabs();
+      renderNote();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNote() {
+      const idx = people.findIndex(p => p.id === activeId);
+      const person = people[idx];
+      const nextPerson = people[(idx + 1) % people.length];
+      const container = document.getElementById('note-container');
+
+      const paragraphs = person.message
+        .map(text => `<p class="text-[15px] leading-relaxed text-[#4A3F36] mb-4">${text}</p>`)
+        .join('');
+
+      const gridClass = person.photos.length === 1 ? 'grid gap-4 mb-10' : 'grid gap-4 sm:grid-cols-2 mb-10';
+
+      const photoCards = person.photos
+        .map(photo => `
+          <figure class="overflow-hidden rounded-2xl bg-[#EFE7DD] shadow-sm">
+            <img
+              src="${photo.src}"
+              alt="${photo.caption}"
+              class="w-full ${person.photos.length === 1 ? 'h-72 sm:h-96' : 'h-56 sm:h-64'} object-cover cursor-pointer transition hover:scale-[1.02]"
+              onclick="openLightbox('${photo.src}', '${photo.caption.replace(/'/g, "\\'")}')"
+              onerror="this.src='https://placehold.co/600x400/EFE7DD/6E6055?text=Add+${encodeURIComponent(photo.src)}'"
+            />
+            <figcaption class="px-4 py-2.5 text-xs text-[#6E6055]">${photo.caption}</figcaption>
+          </figure>
+        `).join('');
+
+      container.classList.remove('fade-in');
+      void container.offsetWidth;
+      container.classList.add('fade-in');
+
+      container.innerHTML = `
+        <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#9A6B4C] mb-2">${person.label}</p>
+        <h3 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#2B241E] mb-6">${person.title}</h3>
+        <div class="mb-8">${paragraphs}</div>
+        <div class="${gridClass}">${photoCards}</div>
+        <div class="flex justify-end">
+          <button
+            onclick="selectPerson('${nextPerson.id}')"
+            class="inline-flex items-center gap-2 rounded-full border border-[#D8CBBF] bg-white px-5 py-2 text-sm font-medium text-[#2B241E] transition hover:border-[#2B241E]"
+          >
+            Next: ${nextPerson.name} →
+          </button>
+        </div>
+      `;
+    }
+
+    function getClaimed() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function toggleVoucher(id) {
+      const claimed = getClaimed();
+      claimed[id] = !claimed[id];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(claimed));
+      renderVouchers();
+    }
+
+    function renderVouchers() {
+      const claimed = getClaimed();
+      const container = document.getElementById('voucher-list');
+      container.innerHTML = vouchers.map(v => {
+        const isClaimed = !!claimed[v.id];
+        return `
+          <div class="flex flex-col justify-between rounded-2xl border p-5 transition ${
+            isClaimed
+              ? 'border-[#E0D6CB] bg-[#F2ECE4] opacity-75'
+              : 'border-[#E8DFD5] bg-white shadow-sm'
+          }">
+            <div>
+              <h4 class="font-serif-display text-xl font-semibold text-[#2B241E] mb-1 ${isClaimed ? 'line-through' : ''}">
+                ${v.title}
+              </h4>
+              <p class="text-sm text-[#6E6055] mb-5">${v.desc}</p>
+            </div>
+            <button
+              onclick="toggleVoucher('${v.id}')"
+              class="w-full rounded-full py-2 text-xs font-semibold uppercase tracking-widest transition ${
+                isClaimed
+                  ? 'bg-[#B5654D]/15 text-[#B5654D]'
+                  : 'bg-[#2B241E] text-[#FAF6F0] hover:bg-[#B5654D]'
+              }"
+            >
+              ${isClaimed ? '✓ Claimed' : 'Claim Voucher'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // Initialize
+    renderTabs();
+    renderNote();
+    renderVouchers();
+  </script>
+</body>
+</html>
